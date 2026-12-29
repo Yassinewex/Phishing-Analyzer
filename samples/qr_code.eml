@@ -1,0 +1,56 @@
+Return-Path: <it-support@workspace-renewal.example>
+Received: from mail.workspace-renewal.example (mail.workspace-renewal.example
+ [192.0.2.25]) by mx.northbank.example with ESMTPS; Wed, 16 Dec 2026 07:45:30
+ +0100
+Authentication-Results: mx.northbank.example; spf=pass
+ smtp.mailfrom=workspace-renewal.example; dkim=pass
+ header.d=workspace-renewal.example; dmarc=none
+ header.from=workspace-renewal.example
+From: IT Support <it-support@workspace-renewal.example>
+To: sara.amrani@northbank.example
+Subject: Action required: your mailbox password expires today
+Date: Wed, 16 Dec 2026 07:45:30 +0100
+Message-ID: <qr_code@workspace-renewal.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="part0_qr_code"
+
+--part0_qr_code
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Scan the code with your phone to keep your mailbox.
+
+--part0_qr_code
+MIME-Version: 1.0
+Content-Type: multipart/related;
+ boundary="part1_qr_code"
+
+--part1_qr_code
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body style=3D"font-family:Arial"><p>Your password expires today. Scan =
+the code with your phone to keep your mailbox.</p><img src=3D"cid:qr" alt=3D"=
+QR code"></body></html>
+
+--part1_qr_code
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-ID: <qr>
+MIME-Version: 1.0
+Content-Disposition: inline
+
+iVBORw0KGgoAAAANSUhEUgAAAN4AAADeAQAAAAB6HIMaAAABsElEQVR4nO1YMY7EIAwcA1JKIt0D
+9inkZ/kaeUp+QMqVQD4NJLlqdeW6iLVCBpqRdxiPI4qP0dznO+C5xFOErzJBGEub0WYEbOHgPlj8
+V6CqXlVLUs38ldRzHlZzaB2Xg5UUWYFeW+bLVwF9inBnvkIAvHI6riNnF20TKBD2+U+B3RcAuX8v
+o1bAlyTzVpECyZzNom0iMnPj97XXehMRWNWEEVQGRr4Sg5oA4iwAKFzcx2trFW0FalQg+RM5mFhF
+CyRfki/wmhGV5TXMhBrJ1SELnuBRYzaJ1g3NbbJMqu8Z77lX+1jNakKNuVJy0/XETPNWaWYwcHJn
+WxO0sHkNpfWa/enH7KL1FASS4XxfRmvr+itLnbcIMU8F4RCudj3Y1m1Bqj9bk9S6Z6gW0aJ33iGz
+bL5M2B3s8taXxEr2FkYdw0VjZ9mD5W50z3ZmFi0YSQu5yi5MM2ZTE3DPvOgdbXDAqqtx98wLYNql
+vbSJnCfO8Mxb0F4a9gWxtHHs7KIFthrEx9yCWNVbx6U3sresk2b0RoZoc+bFrQljzOk+oX9fsvjK
+5PnaDHscei7xTxF+AYZgZYUnUW/9AAAAAElFTkSuQmCC
+
+--part1_qr_code--
+
+--part0_qr_code--

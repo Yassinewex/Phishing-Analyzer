@@ -1,0 +1,19 @@
+Return-Path: <service@n0rthbank.example>
+Received: from mail.n0rthbank.example (mail.n0rthbank.example [192.0.2.25]) by
+ mx.northbank.example with ESMTPS; Sat, 19 Dec 2026 09:31:55 +0100
+Authentication-Results: mx.northbank.example; spf=pass
+ smtp.mailfrom=n0rthbank.example; dkim=none; dmarc=none
+ header.from=n0rthbank.example
+From: NorthBank <service@n0rthbank.example>
+To: sara.amrani@northbank.example
+Subject: =?utf-8?b?2KrZhtio2YrZhyDYudin2KzZhDog2LPZitiq2YUg2KrYudmE2YrZgiA=?=
+ =?utf-8?b?2K3Ys9in2KjZgw==?=
+Date: Sat, 19 Dec 2026 09:31:55 +0100
+Message-ID: <arabic_bank@n0rthbank.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+2LnYstmK2LLZiiDYp9mE2LnZhdmK2YTYjAoK2KfZhNmF2LHYrNmIINiq2K3Yr9mK2Ksg2KjZitin
+2YbYp9iq2YMg2K7ZhNin2YQgMjQg2LPYp9i52KnYjCDZiNil2YTYpyDYs9mK2KrZhSDYqti52YTZ
+itmCINit2LPYp9io2YMuCgpodHRwOi8vMTkyLjAuMi43Ny9ub3J0aGJhbmsvYXIK

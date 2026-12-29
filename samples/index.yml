@@ -1,0 +1,24 @@
+- name: bank_link
+  title: Blocked account
+  note: The link does not go where it says
+- name: invoice_script
+  title: Unpaid invoice
+  note: The attachment is a script
+- name: qr_code
+  title: QR code to scan
+  note: The link is hidden in a picture
+- name: html_attachment
+  title: Shared document
+  note: The attachment is a page that asks for a password
+- name: boss_gift_cards
+  title: Message from the boss
+  note: 'No link, no attachment: only a request'
+- name: arabic_bank
+  title: Message in Arabic
+  note: The checks also read Arabic, French, German, Spanish and more
+- name: newsletter
+  title: Real newsletter
+  note: A good email, to compare
+- name: colleague_pdf
+  title: Real colleague
+  note: A good email with a PDF

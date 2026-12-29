@@ -1,0 +1,37 @@
+Return-Path: <accounting@atlas-supplies.example>
+Received: from mail.atlas-supplies.example (mail.atlas-supplies.example
+ [192.0.2.25]) by mx.northbank.example with ESMTPS; Tue, 15 Dec 2026 10:03:05
+ +0100
+Authentication-Results: mx.northbank.example; spf=pass
+ smtp.mailfrom=atlas-supplies.example; dkim=none; dmarc=none
+ header.from=atlas-supplies.example
+From: Accounting Atlas Supplies <accounting@atlas-supplies.example>
+To: youssef.benali@northbank.example
+Subject: Overdue invoice 2026-1182
+Date: Tue, 15 Dec 2026 10:03:05 +0100
+Message-ID: <invoice_script@atlas-supplies.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="part0_invoice_script"
+
+--part0_invoice_script
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please find attached the overdue invoice. Without payment today we will stop =
+the deliveries.
+
+Best regards,
+Accounting
+
+--part0_invoice_script
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice_2026.vbs"
+MIME-Version: 1.0
+
+JyBIYXJtbGVzcyBmaWxlLCBtYWRlIGZvciB0aGUgZXhhbXBsZXMgb2YgUGhpc2hpbmctQW5hbHl6
+ZXIuDQpXU2NyaXB0LkVjaG8gIlRoaXMgaXMgb25seSBhbiBleGFtcGxlLiINCg==
+
+--part0_invoice_script--
