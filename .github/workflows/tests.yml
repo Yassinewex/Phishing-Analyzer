@@ -1,0 +1,82 @@
+name: tests
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: Code on Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.11'}
+          - {os: windows-latest, python: '3.14'}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest
+
+  real-emails:
+    name: Real emails (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [study, exam]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Collection of phishing emails
+        run: |
+          git init -q ../pot && cd ../pot && git remote add origin https://github.com/rf-peixoto/phishing_pot
+          git sparse-checkout set --no-cone '/email/*0.eml' '/email/*3.eml'
+          git fetch -q --depth 1 --filter=blob:none origin 9b76669a065abbc451f938baa56d541e7ff81a08
+          git checkout -q FETCH_HEAD
+      - run: python tests/benchmark.py ../pot/email ${{ matrix.part }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: benchmark-${{ matrix.part }}
+          path: benchmark-${{ matrix.part }}.json
+
+  detection-lab:
+    name: Rules used by Detection-Lab
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Yassinewex/Detection-Lab
+          path: detection-lab
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt -r detection-lab/requirements.txt
+      - run: python -m phishing check samples/bank_link.eml samples/invoice_script.eml --sigma rules
+      - name: The click and the attachment must be found in real Windows events
+        working-directory: detection-lab
+        run: |
+          python -m detectionlab demo --rules ../rules --strict | tee out.txt
+          grep -q "Phishing link clicked" out.txt

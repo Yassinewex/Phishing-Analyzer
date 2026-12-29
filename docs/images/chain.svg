@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 466" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" role="img" aria-label="Phishing-Analyzer reads the email, gives Sigma rules to Detection-Lab and sends an alert to the SOC"><style>.f{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 91;animation:m 3s linear infinite}.l{fill:none;stroke-width:1.5;opacity:.45}@keyframes m{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.f{animation:none;opacity:0}}.b{fill:#15241f;stroke:#35564b;stroke-width:1.5}.n{fill:#f0f6f2;font-size:19px;font-weight:600}.s{fill:#a9c0b6;font-size:14.5px}.e{fill:#d6e5dd;font-size:14.5px;font-weight:600}</style><rect width="1200" height="466" rx="16" fill="#0c1814"/>
+<path class="l" d="M250 113H400" stroke="#f2b45c"/><path class="f" pathLength="100" d="M250 113H400" stroke="#f2b45c" style="animation-delay:-0s"/>
+<path class="l" d="M250 353H400" stroke="#6fb7ff"/><path class="f" pathLength="100" d="M250 353H400" stroke="#6fb7ff" style="animation-delay:-0.4s"/>
+<path class="l" d="M550 170V296" stroke="#f2b45c"/><path class="f" pathLength="100" d="M550 170V296" stroke="#f2b45c" style="animation-delay:-0.8s"/>
+<path class="l" d="M700 113C820 113 800 213 910 213" stroke="#f2b45c"/><path class="f" pathLength="100" d="M700 113C820 113 800 213 910 213" stroke="#f2b45c" style="animation-delay:-1.2s"/>
+<path class="l" d="M700 353C820 353 800 253 910 253" stroke="#6fb7ff"/><path class="f" pathLength="100" d="M700 353C820 353 800 253 910 253" stroke="#6fb7ff" style="animation-delay:-1.6s"/>
+<rect class="b" x="40" y="70" width="210" height="86" rx="12"/><text class="n" x="60" y="109.0">Suspicious email</text><text class="s" x="60" y="134.0">A file saved as .eml</text>
+<rect class="b" x="400" y="56" width="300" height="114" rx="12" style="fill:#1d4539;stroke:#7fd8b8;stroke-width:2.5"/><text class="n" x="420" y="109.0">Phishing-Analyzer</text><text class="s" x="420" y="134.0">Is it phishing, and why?</text>
+<rect class="b" x="40" y="310" width="210" height="86" rx="12"/><text class="n" x="60" y="349.0">Windows machines</text><text class="s" x="60" y="374.0">Active Directory lab</text>
+<rect class="b" x="400" y="296" width="300" height="114" rx="12"/><text class="n" x="420" y="349.0">Detection-Lab</text><text class="s" x="420" y="374.0">Who clicked? What happened?</text>
+<rect class="b" x="910" y="176" width="250" height="114" rx="12"/><text class="n" x="930" y="229.0">SOC</text><text class="s" x="930" y="254.0">Alerts, triage, incidents</text>
+<text class="e" x="325" y="100" text-anchor="middle">the email</text>
+<text class="e" x="325" y="340" text-anchor="middle">events</text>
+<text class="e" x="566" y="238" text-anchor="start">Sigma rules</text>
+<text class="e" x="806" y="112" text-anchor="start">alert</text>
+<text class="e" x="806" y="372" text-anchor="start">alerts</text></svg>
