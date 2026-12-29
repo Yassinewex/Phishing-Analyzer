@@ -10,7 +10,7 @@
 ![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK-C0392B)
 ![Privacy](https://img.shields.io/badge/emails-stay%20on%20your%20computer-2EA44F)
 
-<img src="docs/images/chain.svg" alt="Phishing-Analyzer reads the email, gives Sigma rules to Detection-Lab and sends an alert to the SOC" width="900">
+<img src="docs/images/chain.svg" alt="A phishing email gives a list of sites to Cloud-SOC and rules to Detection-Lab. Cloud-SOC reads the logs of Azure and of the Windows servers. Every project sends its alerts to the SOC" width="900">
 
 [Try it](#-try-it) · [Screenshots](#-screenshots) · [What it checks](#-what-it-checks) · [Results](#-results-on-real-emails) · [With my other projects](#-with-my-other-projects)
 
@@ -129,7 +129,8 @@ The same measure runs again after [each change](https://github.com/Yassinewex/Ph
 |---|---|
 | 🎣 **Phishing-Analyzer** | Reads the email and writes the rules |
 | 🔎 [**Detection-Lab**](https://github.com/Yassinewex/Detection-Lab) | Runs these rules on Windows events and shows who clicked and what happened next |
-| 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives the alerts of both, for triage and investigation |
+| ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | Watches Azure and Microsoft 365 with Microsoft Sentinel, together with the servers of the office |
+| 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives all the alerts, for triage and investigation |
 | 🏢 [**Active Directory lab**](https://github.com/Yassinewex/Active-Directory-IIS-Lab) | The Windows network to protect |
 
 Try the link between the first two. Put both projects in the same folder, then:
