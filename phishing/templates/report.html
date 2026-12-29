@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ a.label }}: {{ a.mail.subject or "no subject" }}{% endblock %}
+{% block content %}
+<div class="top">{% if home %}<a href="{{ home }}">← Another email</a>{% else %}<span>Phishing Analyzer</span>{% endif %}<span class="soft">Case {{ a.case }}</span></div>
+<section class="verdict" style="--v:var(--{{ a.verdict }});--vb:var(--{{ a.verdict }}bg)">
+  <h1>{{ a.label }}</h1>
+  <p>{{ a.advice }}</p>
+  <div class="scale" role="img" aria-label="Score {{ a.score }} out of 100"><i style="left:{{ a.score }}%"></i></div>
+  <div class="marks"><span>Score {{ a.score }} of 100</span><span>Suspicious from {{ limits[0] }}, phishing from {{ limits[1] }}</span></div>
+</section>
+<dl class="card mail">
+  <dt>Subject</dt><dd dir="auto"><b>{{ a.mail.subject or "(none)" }}</b></dd>
+  <dt>From</dt><dd>{{ a.mail.sender_name }} <code>{{ a.mail.sender or "no address" }}</code></dd>
+  {% if a.mail.reply_to and a.mail.reply_to != a.mail.sender %}<dt>Answer goes to</dt><dd><code>{{ a.mail.reply_to }}</code></dd>{% endif %}
+  <dt>To</dt><dd>{{ a.mail.to|join(", ") or "(hidden)" }}</dd>
+  <dt>Date</dt><dd>{{ a.mail.date or "(none)" }}</dd>
+</dl>
+
+<h2>Why</h2>
+{% if a.findings %}<ul class="card find">{% for f in a.findings %}
+  <li><span class="pt {{ 'big' if f.points >= 30 else 'mid' if f.points >= 10 }}">+{{ f.points }}</span><div><b>{{ f.title }}</b><span class="soft">{{ f.why }}</span>
+  {% for e in f.evidence %}<code dir="auto">{{ e }}</code>{% endfor %}</div></li>{% endfor %}</ul>
+{% else %}<p class="card body">No check found anything unusual.</p>{% endif %}
+
+<h2>Is the sender real?</h2>
+<div class="card auth">
+  {% for n, v, t in [("SPF", a.auth.spf, "Is the server allowed?"), ("DKIM", a.auth.dkim, "Is the signature valid?"), ("DMARC", a.auth.dmarc, "Does it match the address shown?")] %}
+  <div><span class="soft">{{ n }}: {{ t }}</span><b class="{{ v }}">{{ {"pass": "Yes", "fail": "No", "softfail": "Probably not", "none": "Missing", "": "Not checked"}.get(v or "", v|capitalize) }}</b></div>{% endfor %}
+</div>
+<p class="soft" style="margin-top:8px">{% if a.auth.known %}Checked by {{ a.auth.checked_by }} when the email arrived.{% else %}This file does not contain the result of the checks made when the email arrived.{% endif %} A real sender can still send a bad email, from a stolen account for example.</p>
+
+{% if a.mail.links %}<h2>Links</h2>
+<div class="card wide"><table><tr><th>What you see</th><th>Where it goes</th></tr>
+{% for l in a.mail.links[:40] %}<tr><td dir="auto">{{ l.text or ("QR code" if l.where == "QR code" else "(the address)") }}{% if l.where not in ("html", "text", "QR code", "form") %}<br><span class="soft">in {{ l.where }}</span>{% endif %}</td><td><code>{{ l.url|defang }}</code>{% if l.wrapped_by %}<br><span class="soft">behind {{ l.wrapped_by }}</span>{% endif %}</td></tr>{% endfor %}</table></div>
+{% if a.mail.links|length > 40 %}<p class="soft">{{ a.mail.links|length - 40 }} more in the JSON file.</p>{% endif %}{% endif %}
+
+{% if a.mail.attachments %}<h2>Attachments</h2>
+<div class="card wide"><table><tr><th>File</th><th>Real type</th><th>SHA-256</th></tr>
+{% for f in a.mail.attachments %}<tr><td><b>{{ f.name }}</b><br><span class="soft">{{ f.data|length|filesizeformat }}</span></td><td>{{ f.kind or "text or unknown" }}</td><td><code>{{ f.sha256 }}</code></td></tr>{% endfor %}</table></div>{% endif %}
+
+{% if a.mail.text %}<h2>Message</h2><div class="card body" dir="auto">{{ a.mail.text[:4000] }}{% if a.mail.text|length > 4000 %}…{% endif %}</div>{% endif %}
+
+<h2>Use the result</h2>
+<p class="soft">{% if sigma %}The Sigma rules find the computers that opened the link or saved the file. Give them to Detection-Lab or to your SIEM.{% else %}There is nothing to look for in the logs.{% endif %}</p>
+<div class="actions">
+  {% if sigma %}<a class="btn main" download="phishing_{{ a.case }}.yml" href="{{ sigma|download('text/yaml') }}">Sigma rules</a>
+  <a class="btn" download="phishing_{{ a.case }}.csv" href="{{ csv|download('text/csv') }}">Indicators (CSV)</a>{% endif %}
+  <a class="btn" download="phishing_{{ a.case }}.json" href="{{ json|download('application/json') }}">Full result (JSON)</a>
+</div>
+{% endblock %}

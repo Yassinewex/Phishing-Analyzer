@@ -1,0 +1,18 @@
+[project]
+name = "phishing-analyzer"
+version = "1.0.0"
+description = "Explain why an email is, or is not, phishing"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 180
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+per-file-ignores = { "tests/*" = ["S101"], "phishing/checks.py" = ["E501"] }

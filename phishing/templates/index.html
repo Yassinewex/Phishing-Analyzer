@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="top"><span>Phishing Analyzer</span></div>
+<h1>Is this email phishing?</h1>
+<p class="soft" style="margin-top:8px;max-width:66ch">Give an email file. You get a verdict, the reasons for it, and what to block. Nothing in the email is opened, and nothing is kept.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="card drop" method="post" action="{{ url_for('analyse_file') }}" enctype="multipart/form-data">
+  <label for="email">Email file (.eml)</label>
+  <p class="soft">In Gmail: open the email, menu ⋮, “Download message”. In Outlook: “Save as”, type .eml.</p>
+  <input id="email" name="email" type="file" accept=".eml,message/rfc822,text/plain" required>
+  <button class="btn main">Analyse</button>
+</form>
+{% if samples %}
+<h2>Or try an example</h2>
+<ul class="card samples">{% for s in samples %}<li><a href="{{ url_for('sample', name=s.name) }}"><b>{{ s.title }}</b><span>{{ s.note }}</span></a></li>{% endfor %}</ul>
+<p class="soft" style="margin-top:12px">The people, the companies and the sites of the examples are fictional.</p>
+{% endif %}
+{% endblock %}

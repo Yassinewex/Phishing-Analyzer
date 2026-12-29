@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Phishing Analyzer{% endblock %}</title>
+<style>
+:root{--bg:#f4f5f1;--card:#fff;--ink:#1c211d;--soft:#5b645c;--line:#dcdfd6;--accent:#1f5f52;--accentink:#fff;--mono:#eceee7;
+--phishing:#b3261e;--phishingbg:#fbe9e6;--suspicious:#8a5600;--suspiciousbg:#fcf0d8;--clear:#1b6b43;--clearbg:#e2f3e8}
+@media(prefers-color-scheme:dark){:root{--bg:#121613;--card:#1b211d;--ink:#eaeee8;--soft:#a2ada3;--line:#303932;--accent:#7fd0bb;--accentink:#0f2a23;--mono:#262e28;
+--phishing:#ff9b90;--phishingbg:#3a1f1c;--suspicious:#f1c166;--suspiciousbg:#372a12;--clear:#7ddba6;--clearbg:#16321f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 20px 72px}
+h1{font-size:30px;line-height:1.2;margin:0}h2{font-size:20px;margin:44px 0 12px}p{margin:0}
+.soft{color:var(--soft)}a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;font-weight:600}.top a{text-decoration:none;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.verdict{padding:26px 28px;border-radius:14px;background:var(--vb)}
+.verdict h1{color:var(--v)}.verdict p{margin-top:8px;max-width:68ch}
+.scale{position:relative;height:10px;border-radius:6px;margin:24px 0 8px;background:linear-gradient(90deg,var(--clear) 0 {{ limits[0] }}%,var(--suspicious) {{ limits[0] }}% {{ limits[1] }}%,var(--phishing) {{ limits[1] }}%);opacity:.9}
+.scale i{position:absolute;top:-6px;width:6px;height:22px;border-radius:3px;background:var(--ink);transform:translateX(-3px);box-shadow:0 0 0 3px var(--vb)}
+.marks{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.mail{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;padding:20px 24px;margin-top:16px}
+.mail dt{color:var(--soft)}.mail dd{margin:0;overflow-wrap:anywhere}
+.find{list-style:none;margin:0;padding:0}.find li{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.find li:last-child{border:0}.pt{font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft)}.pt.big{color:var(--phishing)}.pt.mid{color:var(--suspicious)}
+.find b{display:block}.find code{display:block;margin-top:6px}
+code{font:13.5px/1.5 Consolas,ui-monospace,"Segoe UI",Tahoma,monospace;background:var(--mono);border-radius:6px;padding:3px 8px;overflow-wrap:anywhere;white-space:pre-wrap}
+.auth{display:flex;flex-wrap:wrap;gap:10px 40px;padding:18px 24px}.auth b{display:block;font-size:18px}.pass{color:var(--clear)}.fail,.softfail,.permerror{color:var(--phishing)}
+.wide{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border:0}th{font-size:14px;color:var(--soft);font-weight:600}td code{display:inline-block}
+.body{padding:18px 24px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;font:inherit;font-weight:600;padding:10px 18px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.main{background:var(--accent);color:var(--accentink);border-color:var(--accent)}.btn:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.drop{padding:36px 28px;margin:28px 0 0}.drop label{display:block;font-weight:600;font-size:18px;margin-bottom:4px}
+input[type=file]{display:block;width:100%;margin:18px 0;padding:26px 18px;border:2px dashed var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=file]:hover{border-color:var(--accent)}
+.error{background:var(--phishingbg);color:var(--phishing);padding:14px 20px;border-radius:10px;margin-top:20px;font-weight:600}
+.samples{display:grid;gap:0;padding:0;margin:0;list-style:none}.samples li{border-bottom:1px solid var(--line)}.samples li:last-child{border:0}
+.samples a{display:flex;justify-content:space-between;gap:20px;padding:14px 22px;text-decoration:none;color:var(--ink)}.samples a:hover{background:var(--mono)}.samples span{color:var(--soft)}
+@media(max-width:600px){h1{font-size:25px}.find li{grid-template-columns:46px 1fr;padding:14px 16px}.mail{grid-template-columns:1fr;gap:0}.mail dd{margin-bottom:10px}.samples a{display:block}.samples span{display:block}}
+</style>
+</head>
+<body><main>{% block content %}{% endblock %}</main></body>
+</html>

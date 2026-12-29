@@ -1,0 +1,90 @@
+# Everything you may want to change is here.
+
+# Domains of your own organization. An email that pretends to come from them must pass DMARC.
+organization: [northbank.example]
+
+# Names that phishing emails like to borrow, and the domains they really use.
+# NorthBank is a fictional bank, used by the sample emails.
+brands:
+  NorthBank: [northbank.example]
+  PayPal: [paypal.com, paypal.me, paypalobjects.com]
+  Microsoft: [microsoft.com, office.com, live.com, outlook.com, microsoftonline.com, office365.com, sharepoint.com, microsoft365.com, windows.com, azure.com]
+  Outlook: [outlook.com, microsoft.com, live.com, office.com]
+  Office 365: [office.com, microsoft.com, office365.com, microsoftonline.com]
+  Google: [google.com, gmail.com, youtube.com, googlemail.com, goo.gl, google.fr, google.co.uk]
+  Apple: [apple.com, icloud.com]
+  iCloud: [icloud.com, apple.com]
+  Amazon: [amazon.com, amazon.fr, amazon.co.uk, amazon.de, amazon.es, amazon.it, amazon.ca, amazon.co.jp, amazon.in, amazonses.com, amazonaws.com, a2z.com]
+  Netflix: [netflix.com]
+  Facebook: [facebook.com, facebookmail.com, fb.com, meta.com]
+  Instagram: [instagram.com, facebookmail.com, meta.com]
+  WhatsApp: [whatsapp.com, meta.com, facebookmail.com]
+  LinkedIn: [linkedin.com]
+  Dropbox: [dropbox.com, dropboxmail.com]
+  DocuSign: [docusign.com, docusign.net]
+  Adobe: [adobe.com]
+  eBay: [ebay.com, ebay.fr, ebay.co.uk, ebay.de]
+  DHL: [dhl.com, dhl.fr, dhl.de]
+  FedEx: [fedex.com]
+  UPS: [ups.com]
+  La Poste: [laposte.fr, laposte.net]
+  Chronopost: [chronopost.fr]
+  Ameli: [ameli.fr]
+  Maroc Telecom: [iam.ma]
+  Attijariwafa: [attijariwafa.com, attijariwafabank.com]
+  Bank of Africa: [bankofafrica.ma]
+  CIH Bank: [cihbank.ma]
+  Banque Populaire: [gbp.ma, banquepopulaire.fr]
+  Wells Fargo: [wellsfargo.com]
+  Chase: [chase.com]
+  Bank of America: [bankofamerica.com, bofa.com]
+  American Express: [americanexpress.com, aexp.com]
+  Coinbase: [coinbase.com]
+  MetaMask: [metamask.io]
+  Ledger: [ledger.com]
+  Trezor: [trezor.io]
+  Binance: [binance.com]
+  Ripple: [ripple.com]
+  Revolut: [revolut.com]
+  McAfee: [mcafee.com]
+  Norton: [norton.com, nortonlifelock.com]
+  Spotify: [spotify.com]
+  Disney: [disneyplus.com, disney.com]
+  Walmart: [walmart.com]
+  Lowes: [lowes.com]
+  Costco: [costco.com]
+  USPS: [usps.com]
+  DPD: [dpd.com, dpd.de, dpd.fr, dpd.co.uk]
+  Deutsche Bahn: [bahn.de, deutschebahn.com]
+  Telekom: [telekom.de, telekom.com]
+  Sparkasse: [sparkasse.de]
+  Correios: [correios.com.br]
+  Bradesco: [bradesco.com.br]
+  Mercado Livre: [mercadolivre.com.br, mercadolibre.com]
+  Mercado Pago: [mercadopago.com.br, mercadopago.com]
+  Receita Federal: [gov.br]
+
+# Score from which an email is suspicious, then phishing.
+suspicious: 25
+phishing: 60
+
+free_mail: [gmail.com, googlemail.com, outlook.com, hotmail.com, hotmail.fr, live.com, yahoo.com, yahoo.fr, aol.com, icloud.com,
+  proton.me, protonmail.com, gmx.com, gmx.net, mail.com, mail.ru, yandex.com, yandex.ru, zoho.com, laposte.net, orange.fr, free.fr]
+
+shorteners: [bit.ly, tinyurl.com, t.co, goo.gl, ow.ly, is.gd, buff.ly, cutt.ly, rebrand.ly, rb.gy, shorturl.at, t.ly, s.id,
+  tiny.cc, bit.do, v.gd, lnkd.in, urlz.fr, qrco.de, me-qr.com]
+
+# Services where anybody can publish a page for free in a minute.
+free_hosting: [web.app, firebaseapp.com, workers.dev, pages.dev, r2.dev, netlify.app, vercel.app, github.io, gitlab.io, glitch.me,
+  weebly.com, wixsite.com, wixstudio.com, blogspot.com, 000webhostapp.com, webflow.io, framer.app, framer.website, carrd.co, square.site,
+  myshopify.com, notion.site, typeform.com, jotform.com, formspree.io, forms.gle, sites.google.com, docs.google.com, ipfs.io,
+  dweb.link, ngrok.io, ngrok-free.app, trycloudflare.com, onrender.com, herokuapp.com, repl.co, replit.app, surge.sh, godaddysites.com,
+  duckdns.org, azurewebsites.net, run.app, cloudfunctions.net, storage.googleapis.com, s3.amazonaws.com, web.core.windows.net, blob.core.windows.net]
+
+# Endings that cost almost nothing, and that phishing uses much more than companies do.
+cheap_endings: [icu, bond, sbs, skin, cfd, ink, xyz, top, click, vip, site, store, online, shop, buzz, rest, cyou, monster, quest, best, fit,
+  lol, live, space, website, fun, club, work, link, hair, beauty, homes, autos, boats, tk, ml, ga, cf, gq]
+# The worst of them: almost no company writes from one of these.
+cheapest_endings: [icu, bond, sbs, skin, cfd, cyou, rest, quest, monster, hair, beauty, homes, autos, boats, buzz, tk, ml, ga, cf, gq, top, ink, click]
+# Brands whose name is also an ordinary word: their name alone proves little.
+common_words: [Apple, Outlook, Ledger, Ripple, Revolut, Norton, Telekom, Orange, Chase, Target, Steam, Discord, Office, Windows, Signal]
