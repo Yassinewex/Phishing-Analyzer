@@ -127,6 +127,7 @@ The same measure runs again after [each change](https://github.com/Yassinewex/Ph
 
 | Project | Its part |
 |---|---|
+| 🚀 [**BreachGate**](https://github.com/Yassinewex/BreachGate) | Attacks a web app like a hacker before launch and gives a ship / don't-ship verdict (DAST) |
 | 🎣 **Phishing-Analyzer** | Reads the email and writes the rules |
 | 🔎 [**Detection-Lab**](https://github.com/Yassinewex/Detection-Lab) | Runs these rules on Windows events and shows who clicked and what happened next |
 | ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | Watches Azure and Microsoft 365 with Microsoft Sentinel, together with the servers of the office |
