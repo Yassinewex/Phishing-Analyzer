@@ -131,6 +131,7 @@ The same measure runs again after [each change](https://github.com/Yassinewex/Ph
 | 🔎 [**Detection-Lab**](https://github.com/Yassinewex/Detection-Lab) | Runs these rules on Windows events and shows who clicked and what happened next |
 | ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | Watches Azure and Microsoft 365 with Microsoft Sentinel, together with the servers of the office |
 | 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives all the alerts, for triage and investigation |
+| 🎯 [**Red-Team-Lab**](https://github.com/Yassinewex/Red-Team-Lab) | Attacks a lab Active Directory, starting from the phishing click, and measures the defense |
 | 🏢 [**Active Directory lab**](https://github.com/Yassinewex/Active-Directory-IIS-Lab) | The Windows network to protect |
 
 Try the link between the first two. Put both projects in the same folder, then:
