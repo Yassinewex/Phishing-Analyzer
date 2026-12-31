@@ -132,6 +132,7 @@ The same measure runs again after [each change](https://github.com/Yassinewex/Ph
 | ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | Watches Azure and Microsoft 365 with Microsoft Sentinel, together with the servers of the office |
 | 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives all the alerts, for triage and investigation |
 | 🎯 [**Red-Team-Lab**](https://github.com/Yassinewex/Red-Team-Lab) | Attacks a lab Active Directory, starting from the phishing click, and measures the defense |
+| 🔒 [**Cloud-Guard**](https://github.com/Yassinewex/Cloud-Guard) | Hardens the cloud before an attack: finds misconfigurations and the fix |
 | 🏢 [**Active Directory lab**](https://github.com/Yassinewex/Active-Directory-IIS-Lab) | The Windows network to protect |
 
 Try the link between the first two. Put both projects in the same folder, then:
